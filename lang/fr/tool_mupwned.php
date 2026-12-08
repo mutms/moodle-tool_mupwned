@@ -28,6 +28,12 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['checkapi'] = 'Accès à l\'API Have I Been Pwned';
+$string['checkapi_details'] = '<p>La requête vers {$a->url} a échoué : {$a->error}</p><p>Vérifiez les réglages du proxy, les hôtes bloqués et ports autorisés de cURL ainsi que les règles du pare-feu du serveur. Tant que l\'API n\'est pas accessible, les mots de passe sont acceptés sans vérification.</p>';
+$string['checkapi_disabled'] = 'La détection des mots de passe compromis est désactivée.';
+$string['checkapi_error'] = 'L\'API Have I Been Pwned n\'est pas accessible, les mots de passe compromis ne sont pas détectés.';
+$string['checkapi_ok'] = 'L\'API Have I Been Pwned est accessible.';
+$string['checkapi_test'] = 'Tester l\'accès à l\'API';
 $string['enabled'] = 'Détecter les mots de passe compromis';
 $string['enabled_desc'] = 'Si ce paramètre est activé, les mots de passe compromis des utilisateurs sont détectés automatiquement lors des vérifications de la politique de mots de passe,
 à l’aide du service [Have I Been Pwned](https://haveibeenpwned.com/) avec le [modèle de k-anonymat](https://en.wikipedia.org/wiki/K-anonymity).

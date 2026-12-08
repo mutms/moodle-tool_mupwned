@@ -51,6 +51,14 @@ if ($ADMIN->fulltree) {
         0
     ));
 
+    // Do not access the API here, all settings are loaded when searching in admin tree.
+    $url = new moodle_url('/report/status/index.php', ['detail' => 'tool_mupwned_api']);
+    $settings->add(new admin_setting_description(
+        'tool_mupwned/checkapi',
+        new lang_string('checkapi', 'tool_mupwned'),
+        html_writer::link($url, get_string('checkapi_test', 'tool_mupwned'))
+    ));
+
     if (empty($CFG->passwordpolicycheckonlogin)) {
         $warning = get_string('warning_passwordpolicycheckonlogin_disabled', 'tool_mupwned');
         $warning = '<div class="alert-danger">' . markdown_to_html($warning) . '</div>';

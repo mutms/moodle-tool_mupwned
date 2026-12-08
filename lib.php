@@ -27,6 +27,17 @@
 use tool_mupwned\local\blocker;
 
 /**
+ * Status checks.
+ *
+ * @return array
+ */
+function tool_mupwned_status_checks(): array {
+    return [
+        new \tool_mupwned\check\api(),
+    ];
+}
+
+/**
  * Description of password policy.
  *
  * @return array

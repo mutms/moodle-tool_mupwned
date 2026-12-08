@@ -28,6 +28,12 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['checkapi'] = 'Acesso à API Have I Been Pwned';
+$string['checkapi_details'] = '<p>O pedido a {$a->url} falhou: {$a->error}</p><p>Verifique as definições do proxy, os anfitriões bloqueados e portas permitidas do cURL e as regras da firewall do servidor. Enquanto a API não estiver acessível, as palavras-passe são aceites sem verificação.</p>';
+$string['checkapi_disabled'] = 'A deteção de palavras-passe comprometidas está desativada.';
+$string['checkapi_error'] = 'A API Have I Been Pwned não está acessível, as palavras-passe comprometidas não são detetadas.';
+$string['checkapi_ok'] = 'A API Have I Been Pwned está acessível.';
+$string['checkapi_test'] = 'Testar o acesso à API';
 $string['enabled'] = 'Detetar senhas comprometidas';
 $string['enabled_desc'] = 'Se esta opção estiver ativa, as senhas comprometidas dos utilizadores são detetadas automaticamente como parte das verificações das regras para as senhas,
 utilizando o serviço [Have I Been Pwned](https://haveibeenpwned.com/) com o [modelo k-Anonymity](https://en.wikipedia.org/wiki/K-anonymity).

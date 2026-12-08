@@ -36,34 +36,62 @@ final class blocker {
     /** @var int magic date 2000/01/01 indicating token was expired due to compromised password */
     public const TOKEN_EXPIRATION = 946724400;
 
+    /** @var string k-Anonymity API URL of https://haveibeenpwned.com/API/v3 */
+    public const API_URL = 'https://api.pwnedpasswords.com/range';
+
     /**
      * Is the given password compromised?
      *
-     * This is using k-Anonymity model to verify password using https://haveibeenpwned.com/API/v3
+     * This is using k-Anonymity model to verify password using https://haveibeenpwned.com/API/v3,
+     * passwords are accepted if the API is not accessible.
      *
      * @param string $password
      * @return bool
      */
     public static function is_password_compromised(string $password): bool {
-        global $CFG;
-        require_once($CFG->libdir . '/filelib.php');
-
         $hash = strtoupper(sha1($password));
-        $partialhash = substr($hash, 0, 5);
-        $hashsuffix = substr($hash, 5);
-        $apiurl = 'https://api.pwnedpasswords.com/range';
-        // Use shorter timeouts, we should not block login for 20 seconds.
-        $result = download_file_content($apiurl . '/' . $partialhash, null, null, false, 5, 5);
-        if ($result === false) {
+        $error = null;
+        $result = self::fetch_range(substr($hash, 0, 5), $error);
+        if ($result === null) {
             if (PHPUNIT_TEST || defined('BEHAT_SITE_RUNNING')) {
-                throw new \Exception("Cannot access $apiurl/abcde to verify compromised passwords");
+                throw new \Exception("Cannot access " . self::API_URL . " to verify compromised passwords: $error");
             }
             // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative
-            error_log("Cannot access $apiurl/abcde to verify compromised passwords");
+            error_log("Cannot access " . self::API_URL . " to verify compromised passwords: $error");
             return false;
         }
 
-        return str_contains($result, $hashsuffix);
+        return str_contains($result, substr($hash, 5));
+    }
+
+    /**
+     * Fetch suffixes of compromised password hashes starting with given prefix.
+     *
+     * Proxy and cURL security settings are used, short timeouts prevent blocking of logins.
+     *
+     * @param string $prefix first 5 characters of uppercase SHA-1 hash
+     * @param string|null $error problem description if API is not accessible
+     * @return string|null API response, null if API is not accessible
+     */
+    public static function fetch_range(string $prefix, ?string &$error = null): ?string {
+        global $CFG;
+        require_once($CFG->libdir . '/filelib.php');
+
+        $response = download_file_content(self::API_URL . '/' . $prefix, null, null, true, 5, 5);
+        if (!$response) {
+            $error = 'Unknown error';
+            return null;
+        }
+        if ($response->error !== '') {
+            $error = $response->error;
+            return null;
+        }
+        if ((string)$response->status !== '200') {
+            $error = 'HTTP status ' . $response->status;
+            return null;
+        }
+        $error = null;
+        return (string)$response->results;
     }
 
     /**

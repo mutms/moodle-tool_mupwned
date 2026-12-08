@@ -24,6 +24,12 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['checkapi'] = 'Přístup k API Have I Been Pwned';
+$string['checkapi_details'] = '<p>Požadavek na {$a->url} selhal: {$a->error}</p><p>Zkontrolujte nastavení proxy, blokované servery a povolené porty cURL a pravidla firewallu serveru. Dokud API není dostupné, hesla jsou přijímána bez ověření.</p>';
+$string['checkapi_disabled'] = 'Detekce kompromitovaných hesel je vypnutá.';
+$string['checkapi_error'] = 'API Have I Been Pwned není dostupné, kompromitovaná hesla nejsou detekována.';
+$string['checkapi_ok'] = 'API Have I Been Pwned je dostupné.';
+$string['checkapi_test'] = 'Otestovat přístup k API';
 $string['enabled'] = 'Zjišťovat kompromitovaná hesla';
 $string['enabled_desc'] = 'Když je zapnuto, kompromitovaná hesla uživatelů se automaticky zjišťují v rámci kontrol zásad bezpečného hesla
 pomocí služby [Have I Been Pwned](https://haveibeenpwned.com/) s [modelem k-anonymity](https://en.wikipedia.org/wiki/K-anonymity).

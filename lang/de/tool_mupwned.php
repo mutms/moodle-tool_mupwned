@@ -28,6 +28,12 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['checkapi'] = 'Zugriff auf die Have I Been Pwned API';
+$string['checkapi_details'] = '<p>Die Anfrage an {$a->url} ist fehlgeschlagen: {$a->error}</p><p>Prüfen Sie die Proxy-Einstellungen, die von cURL blockierten Hosts und erlaubten Ports sowie die Firewall-Regeln des Servers. Solange die API nicht erreichbar ist, werden Kennwörter ohne Prüfung akzeptiert.</p>';
+$string['checkapi_disabled'] = 'Die Erkennung kompromittierter Kennwörter ist deaktiviert.';
+$string['checkapi_error'] = 'Die Have I Been Pwned API ist nicht erreichbar, kompromittierte Kennwörter werden nicht erkannt.';
+$string['checkapi_ok'] = 'Die Have I Been Pwned API ist erreichbar.';
+$string['checkapi_test'] = 'API-Zugriff testen';
 $string['enabled'] = 'Kompromittierte Kennwörter erkennen';
 $string['enabled_desc'] = 'Wenn aktiviert, werden kompromittierte Kennwörter von Nutzer/innen im Rahmen der Prüfung der Kennwortregeln automatisch erkannt.
 Dazu wird der Dienst [Have I Been Pwned](https://haveibeenpwned.com/) mit dem [k-Anonymitätsmodell](https://en.wikipedia.org/wiki/K-anonymity) verwendet.

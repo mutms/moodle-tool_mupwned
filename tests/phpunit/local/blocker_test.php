@@ -43,4 +43,24 @@ final class blocker_test extends \advanced_testcase {
         $this->assertTrue(blocker::is_password_compromised('123456'));
         $this->assertFalse(blocker::is_password_compromised('jh&*^gghgJHGJHG875598JKLJGDSdjsagds=-=;./'));
     }
+
+    public function test_fetch_range(): void {
+        $error = 'xx';
+        $result = blocker::fetch_range('5BAA6', $error);
+        $this->assertNull($error);
+        $this->assertStringContainsString('1E4C9B93F3F0682250B6CF8331B7EE68FD8:', $result);
+
+        set_config('curlsecurityblockedhosts', 'api.pwnedpasswords.com');
+        $this->assertNull(blocker::fetch_range('5BAA6', $error));
+        $this->assertDebuggingCalled();
+        $this->assertNotEmpty($error);
+
+        try {
+            blocker::is_password_compromised('123456');
+            $this->fail('Exception expected');
+        } catch (\Exception $ex) {
+            $this->assertDebuggingCalled();
+            $this->assertStringStartsWith('Cannot access https://api.pwnedpasswords.com/range', $ex->getMessage());
+        }
+    }
 }

@@ -24,6 +24,12 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['checkapi'] = 'Accesso all\'API Have I Been Pwned';
+$string['checkapi_details'] = '<p>La richiesta a {$a->url} non è riuscita: {$a->error}</p><p>Verifica le impostazioni del proxy, gli host bloccati e le porte consentite di cURL e le regole del firewall del server. Finché l\'API non è accessibile, le password vengono accettate senza verifica.</p>';
+$string['checkapi_disabled'] = 'Il rilevamento delle password compromesse è disattivato.';
+$string['checkapi_error'] = 'L\'API Have I Been Pwned non è accessibile, le password compromesse non vengono rilevate.';
+$string['checkapi_ok'] = 'L\'API Have I Been Pwned è accessibile.';
+$string['checkapi_test'] = 'Verifica l\'accesso all\'API';
 $string['enabled'] = 'Rileva le password compromesse';
 $string['enabled_desc'] = 'Se l\'impostazione è abilitata, le password compromesse degli utenti vengono rilevate automaticamente nell\'ambito dei controlli delle regole password
 tramite il servizio [Have I Been Pwned](https://haveibeenpwned.com/) con il [modello k-Anonymity](https://en.wikipedia.org/wiki/K-anonymity).

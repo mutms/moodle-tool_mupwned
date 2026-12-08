@@ -119,3 +119,11 @@ Feature: Test tool_mpwned compromised password blocking
     And I set the field "New password (again)" to "fldshJHJHfdfsjgdf098798--"
     And I click on "Save changes" "button"
     Then I should see "Password has been changed"
+
+  Scenario: Admin may test access to Have I Been Pwned API
+    Given I log in as "admin"
+    And I navigate to "Plugins > Authentication > Compromised password blocking" in site administration
+    And I set the field "Detect compromised passwords" to "1"
+    And I press "Save changes"
+    When I click on "Test API access" "link"
+    Then I should see "Have I Been Pwned API is accessible."

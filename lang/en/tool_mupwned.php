@@ -24,6 +24,12 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+$string['checkapi'] = 'Have I Been Pwned API access';
+$string['checkapi_details'] = '<p>Request to {$a->url} failed: {$a->error}</p><p>Verify proxy settings, cURL blocked hosts and allowed ports, and firewall rules of the server. Passwords are accepted without verification while the API is not accessible.</p>';
+$string['checkapi_disabled'] = 'Detection of compromised passwords is disabled.';
+$string['checkapi_error'] = 'Have I Been Pwned API is not accessible, compromised passwords are not detected.';
+$string['checkapi_ok'] = 'Have I Been Pwned API is accessible.';
+$string['checkapi_test'] = 'Test API access';
 $string['enabled'] = 'Detect compromised passwords';
 $string['enabled_desc'] = 'If enabled compromised user passwords are automatically detected as part of password policy checks
 using the [Have I Been Pwned](https://haveibeenpwned.com/) service with [k-Anonymity model](https://en.wikipedia.org/wiki/K-anonymity).
