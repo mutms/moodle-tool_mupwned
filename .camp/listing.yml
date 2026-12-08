@@ -7,12 +7,24 @@
 #   description: |
 #     What the plugin does, and who it is for.
 name: Compromised password blocking
-summary: Blocks compromised passwords in standard Moodle™ LMS installations — fully open source under GPL 3.0, with no restrictions on commercial use. Part of the MuTMS suite.
+summary: Blocks passwords that appeared in known data breaches, using the Have I Been Pwned service. Part of the MuTMS suite.
+description: |
+  Checks passwords in Moodle™ LMS against the Have I Been Pwned database of passwords
+  from known data breaches, without sending the passwords outside of Moodle.
+
+  - Compromised passwords are rejected when users create or change their passwords
+  - Optional check on every login, users with compromised passwords must reset them via email
+  - Optional expiration of web service and mobile app tokens of blocked users
+  - Status check of Have I Been Pwned API access
+
+  Part of the [MuTMS suite](https://github.com/mutms) of open source plugins for Moodle™ LMS,
+  commercial support is available.
 # Disclosure labels — all that apply:
 #   fully-free | freemium | paid-service | external-account
 #   donation-supported | commercial-support-available
 labels:
   - fully-free
+  - commercial-support-available
 links:
   docs: https://github.com/mutms/moodle-tool_mupwned#readme
   issues: https://github.com/mutms/moodle-tool_mupwned/issues
