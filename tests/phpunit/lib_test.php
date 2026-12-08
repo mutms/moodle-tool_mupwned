@@ -188,6 +188,11 @@ final class lib_test extends \advanced_testcase {
         $this->assertEquals(\tool_mupwned\local\blocker::TOKEN_EXPIRATION, $newtoken->validuntil);
     }
 
+    /**
+     * Test temporary user objects are never blocked.
+     *
+     * @covers ::tool_mupwned_check_password_policy
+     */
     public function test_tool_mupwned_check_password_policy_temporary_user(): void {
         global $DB, $CFG;
 
