@@ -19,6 +19,13 @@ description: |
 
   Part of the [MuTMS suite](https://github.com/mutms) of open source plugins for Moodle™ LMS,
   commercial support is available.
+screenshots:
+  - path: .camp/screenshots/settings.png
+    caption: Compromised password blocking settings
+  - path: .camp/screenshots/login.png
+    caption: Login with a compromised password is blocked until the password is reset
+  - path: .camp/screenshots/password.png
+    caption: Compromised password rejected when changing the password
 # Disclosure labels — all that apply:
 #   fully-free | freemium | paid-service | external-account
 #   donation-supported | commercial-support-available
